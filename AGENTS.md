@@ -6,6 +6,7 @@
 - Chạy thử mượn sách: `node scripts/try.js borrow S03 BD05`
 - Chạy thử trả sách: `node scripts/try.js return PM004`
 - Chạy thử phiếu quá hạn: `node scripts/try.js overdue`
+- Chạy thử tìm sách theo từ khóa: `node scripts/try.js search mang`
 - Chạy trực tiếp app (cú pháp): `node src/app.js <lệnh> [tham số]`
 
 ## Cấu trúc thư mục
