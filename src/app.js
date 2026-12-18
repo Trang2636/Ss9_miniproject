@@ -2,6 +2,7 @@
 // Hợp đồng các lệnh (kết quả in ra, câu lỗi, mã thoát): docs/contract.md.
 const { readData } = require('./store');
 const { formatBookLine } = require('./helpers');
+const { handleBorrow } = require('./borrow');
 
 const USAGE = [
   'Cách dùng:',
@@ -14,11 +15,14 @@ const USAGE = [
 // Chạy một lệnh. params: mảng chữ sau "node src/app.js", ví dụ ['borrow', 'S03', 'BD05'].
 // Trả { code: mã thoát, lines: các dòng in ra màn hình (console.log), errors: các dòng báo lỗi (console.error) }.
 function run(params) {
-  const [command] = params || [];
+  const [command, ...args] = params || [];
   if (command === 'books') {
     const books = readData('books');
     const loans = readData('loans');
     return { code: 0, lines: books.map(book => formatBookLine(book, loans)) };
+  }
+  if (command === 'borrow') {
+    return handleBorrow(args);
   }
   return { code: 1, errors: USAGE };
 }
